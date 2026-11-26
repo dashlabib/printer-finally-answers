@@ -6,6 +6,10 @@
 
 A tiny deterministic program that writes the office printer's own one-line comeback — its answer to everyone who thumps it when it jams — to `/output/entry.txt`.
 
+## How it works
+
+`main.py` holds the printer's comeback as a single fixed string and writes it, followed by a newline, to the output file. It takes the destination from the `ENTRY_OUTPUT` environment variable when set, falling back to `/output/entry.txt`, and creates any missing parent directory first. There is no network access, randomness, or time dependence, so every run produces the exact same single line.
+
 ## Run it
 
 ```sh
